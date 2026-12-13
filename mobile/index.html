@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LazyShare · Chrome для Android</title>
+  <style>
+    body { background:#100e18; color:#eee; font:16px/1.55 system-ui; max-width:620px; margin:6vh auto; padding:0 6% }
+    header { display:flex; align-items:center; gap:14px }
+    img { border-radius:18px }
+    h1 { font-size:26px; margin:0 }
+    small,b { color:#d9bbff }
+    section { background:#201b2b; padding:18px; border-radius:20px; margin:20px 0 }
+    h2 { font-size:19px; margin-top:0 }
+    textarea { width:100%; border:1px solid #494055; border-radius:12px; background:#111; color:#ccc;
+      height:80px; box-sizing:border-box; padding:8px }
+    button { background:#d9bbff; color:#110e19; border:none; border-radius:12px; padding:14px;
+      font:bold 15px system-ui; width:100%; margin-top:8px }
+    li { margin:10px 0 }
+    ol { padding-left:22px }
+    pre { overflow:auto; font-size:13px }
+  </style>
+</head>
+<body>
+  <header>
+    <img width="66" alt="" src="{{ICON}}">
+    <div><h1>LazyShare</h1><small>Chrome для Android · {{VERSION}}</small></div>
+  </header>
+  <p>Закладка переносит ответы из файла с компьютера. Сама статистику SyncShare она не получает.</p>
+  <section>
+    <h2>1. Создай закладку один раз</h2>
+    <p>Сохрани любую веб-страницу в закладки Chrome. Измени имя на <b>lazyshare</b>.
+    Замени адрес кодом ниже целиком, включая javascript:.</p>
+    <textarea readonly aria-label="Адрес закладки">{{ADDRESS}}</textarea>
+    <button>Скопировать адрес закладки</button>
+  </section>
+  <section>
+    <h2>2. Перенеси одну страницу</h2>
+    <ol>
+      <li>Заполни страницу через LazyShare на компьютере и нажми «Для Chrome на телефоне ↓».</li>
+      <li>Передай JSON на свой телефон. В нём есть ответы и идентификатор попытки.</li>
+      <li>Открой ту же страницу той же попытки. Введи <b>lazyshare</b> в адресную строку и выбери подсказку со значком закладки.</li>
+      <li>Выбери свой JSON и подтверди заполнение. Если Moodle уже сохранил ответы, повторное заполнение не требуется.</li>
+    </ol>
+  </section>
+  <p>Сайт может блокировать запуск закладок. Импорт не отправляет форму и не листает страницы.
+  Moodle может сохранять изменения автоматически. Избегай одновременных правок на двух устройствах.</p>
+  <details><summary>Исходный код закладки</summary><pre>{{SOURCE}}</pre></details>
+  <script>
+    const button = document.querySelector('button');
+    const address = document.querySelector('textarea');
+    button.onclick = async () => {
+      address.select();
+      try {
+        await navigator.clipboard.writeText(address.value);
+        button.textContent = 'Скопировано';
+      } catch {
+        button.textContent = 'Скопируй выделенный текст вручную';
+      }
+    };
+  </script>
+</body>
+</html>

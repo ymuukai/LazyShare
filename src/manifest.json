@@ -1,0 +1,26 @@
+{
+  "name": "LazyShare",
+  "version": "1.0",
+  "description": "Заполнение полей Moodle по статистике SyncShare с ручной проверкой ответов.",
+  "content_scripts": [
+    {
+      "matches": ["*://*/*mod/quiz/attempt.php*"],
+      "run_at": "document_idle",
+      "js": [
+        "config.js", "theme.js", "platform.js", "labels.js", "shortcuts.js",
+        "fields.js", "answers.js", "transfer.js", "syncshare.js",
+        "navigation.js", "panel.js", "fill.js", "main.js"
+      ]
+    }
+  ],
+  "commands": {
+    "fill": {
+      "suggested_key": {"default": "Alt+Shift+F"},
+      "description": "Заполнить текущую страницу"
+    },
+    "auto": {
+      "suggested_key": {"default": "Alt+Shift+A"},
+      "description": "Запустить или остановить автолистание"
+    }
+  }
+}

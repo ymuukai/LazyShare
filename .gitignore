@@ -1,0 +1,15 @@
+dist/
+*.zip
+*.xpi
+*.crx
+*.pem
+*.key
+.env*
+*.log
+__pycache__/
+node_modules/
+.idea/
+.vscode/
+.DS_Store
+*.json
+!src/manifest.json
